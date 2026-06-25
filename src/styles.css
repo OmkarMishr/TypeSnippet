@@ -60,6 +60,8 @@ body {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
 }
 
 .masthead h1 {
@@ -71,6 +73,7 @@ body {
 .topbar {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
   margin-top: 18px;
 }
@@ -498,4 +501,103 @@ body {
   color: var(--muted);
   text-align: center;
   padding: 20px 0;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 720px) {
+  .page {
+    padding: 16px 14px 40px;
+  }
+
+  .masthead h1 {
+    font-size: 30px;
+    margin: 6px 0 6px;
+  }
+
+  .tagline {
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+
+  .topbar {
+    margin-top: 6px;
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  /* Stack each meta row: label on top, control below, full width. */
+  .meta {
+    padding: 12px 14px;
+  }
+
+  .meta-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .meta-label {
+    width: auto;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .code,
+  .hidden-input {
+    padding: 14px 14px;
+    font-size: 13.5px;
+  }
+
+  .status-bar {
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 480px) {
+  .masthead h1 {
+    font-size: 26px;
+  }
+
+  /* Let the duration buttons share the row evenly so they don't overflow. */
+  .duration-btn {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 9px 8px;
+  }
+
+  /* Top-bar controls become a tidy wrapping grid. */
+  .theme-toggle {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .user-chip {
+    flex: 1 1 100%;
+    max-width: none;
+    text-align: center;
+  }
+
+  .modal {
+    padding: 16px 16px 18px;
+  }
+
+  .stat-value {
+    font-size: 28px;
+  }
+
+  .modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .modal-actions .btn {
+    width: 100%;
+  }
+
+  .lb-table th,
+  .lb-table td {
+    padding: 8px 6px;
+    font-size: 13px;
+  }
 }
